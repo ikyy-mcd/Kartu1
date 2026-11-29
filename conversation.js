@@ -73,12 +73,11 @@
     await say("Masih ingat nggak waktu aku pernah menanyakan tentang LIVE TikTok?");
     setOptions("Pilih jawabanmu:", ["Iya, ingat.", "Hmm, sedikit lupa."], async (answer) => {
       answers.push({ question: "Masih ingat nggak waktu aku pernah menanyakan tentang LIVE TikTok?", answer });
-      await say("Mungkin pertanyaanku waktu itu membuat kamu merasa kurang nyaman.");
-      await say("Aku minta maaf ya. Aku nggak bermaksud membuat kamu merasa terganggu.");
-      await say("Kamu marah ga sama aku?");
-      setOptions("Pilih jawabanmu:", ["Iya, masih.", "Enggak kok."], async (response) => {
-        answers.push({ question: "Kamu marah ga sama aku?", answer: response });
-        await say(response === "Iya, masih."
+      await say("Aku minta maaf ya. Mungkin pertanyaanku waktu itu membuat kamu merasa kurang nyaman.");
+      await say("Kamu marah ga?");
+      setOptions("Pilih jawabanmu:", ["Iya, marah.", "Enggak kok."], async (response) => {
+        answers.push({ question: "Kamu marah ga?", answer: response });
+        await say(response === "Iya, marah."
           ? "Maaf ya. Aku nggak bakal ulangi lagi."
           : "Syukurlaaah.");
         await say("Kalau kamu mau, tulis saja sesuatu yang bisa aku lakuin di sini...");
