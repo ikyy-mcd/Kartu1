@@ -10,21 +10,6 @@
 
   const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
 
-  document.getElementById("share-link").addEventListener("click", async () => {
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: document.title, url: window.location.href });
-      } else {
-        await navigator.clipboard.writeText(window.location.href);
-        addBubble("Tautan publik kartu berhasil disalin.", "me");
-      }
-    } catch (error) {
-      if (error.name !== "AbortError") {
-        addBubble("Tautan kartu: " + window.location.href, "me");
-      }
-    }
-  });
-
   function addBubble(text, sender = "them") {
     const row = document.createElement("div");
     row.className = `message-in flex ${sender === "me" ? "justify-end" : "justify-start"}`;
