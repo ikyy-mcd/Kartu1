@@ -101,7 +101,7 @@ Deno.serve(async (request: Request) => {
   const message = payload.message ?? "";
   if (
     !["Iya, ingat.", "Hmm, sedikit lupa."].includes(firstAnswer) ||
-    !["Iya, masih.", "Enggak kok."].includes(secondAnswer) ||
+    !["Iya, marah.", "Enggak kok."].includes(secondAnswer) ||
     message.length > 2000
   ) {
     return jsonResponse(400, { error: "Invalid response data." }, headers);
@@ -113,7 +113,7 @@ Deno.serve(async (request: Request) => {
     "Jawaban kartu Can We Talk for a Moment?",
     "",
     `Masih ingat tentang LIVE TikTok? ${firstAnswer}`,
-    `Kamu marah ga sama aku? ${secondAnswer}`,
+    `Kamu marah ga? ${secondAnswer}`,
     "",
     "Pesan:",
     cleanMessage || "(Tidak ada pesan tambahan)"
@@ -121,7 +121,7 @@ Deno.serve(async (request: Request) => {
   const emailHtml = [
     "<h2>Jawaban kartu Can We Talk for a Moment?</h2>",
     `<p><strong>Masih ingat tentang LIVE TikTok?</strong> ${escapeHtml(firstAnswer)}</p>`,
-    `<p><strong>Kamu marah ga sama aku?</strong> ${escapeHtml(secondAnswer)}</p>`,
+    `<p><strong>Kamu marah ga?</strong> ${escapeHtml(secondAnswer)}</p>`,
     `<p><strong>Pesan:</strong><br>${escapedMessage || "(Tidak ada pesan tambahan)"}</p>`
   ].join("");
 
