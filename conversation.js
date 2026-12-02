@@ -127,21 +127,25 @@
     submit.disabled = true;
     submit.textContent = "Mengirim...";
     let sendError = null;
+    let deliveryMessage = "";
     try {
-      const { error } = await supabaseClient.functions.invoke("send-response-email", {
+      const { data, error } = await supabaseClient.functions.invoke("send-response-email", {
         body: {
           answers,
           message: message || null
         }
       });
       sendError = error;
+      if (data && typeof data.error === "string") deliveryMessage = data.error;
     } catch (error) {
       sendError = error;
     }
     if (sendError) {
       submit.disabled = false;
       submit.textContent = "Kirim Pesan";
-      addBubble("Pesanmu belum terkirim. Coba lagi sebentar ya.");
+      addBubble(deliveryMessage
+        ? `Pesanmu belum terkirim: ${deliveryMessage}`
+        : "Pesanmu belum terkirim. Coba lagi sebentar ya.");
       console.error("Email delivery failed:", sendError);
       busy = false;
       return;

@@ -23,7 +23,7 @@ function escapeHtml(value: string) {
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
-    "\"": "&quot;",
+    '"': "&quot;",
     "'": "&#39;"
   };
   return value.replace(/[&<>"']/g, (character) => entities[character] || character);
@@ -44,7 +44,8 @@ function isSubmission(
 }
 
 Deno.serve(async (request: Request) => {
-  const allowedOrigins = (Deno.env.get("ALLOWED_ORIGIN") || "http://localhost:5500")
+  const allowedOrigins = (Deno.env.get("ALLOWED_ORIGIN") ||
+    "http://localhost:5500,https://ikyy-mcd.github.io")
     .split(",")
     .map((allowedOrigin) => allowedOrigin.trim())
     .filter(Boolean);
@@ -68,8 +69,9 @@ Deno.serve(async (request: Request) => {
   const senderEmail = Deno.env.get("MAILERSEND_FROM_EMAIL") ||
     "noreply@test-69oxl5enppxl785k.mlsender.net";
   const senderName = Deno.env.get("MAILERSEND_FROM_NAME") || "Can We Talk";
-  const recipient = "mr.x.198773@gmail.com";
-  if (!apiKey || !senderEmail) {
+  const recipient = Deno.env.get("MAILERSEND_RECIPIENT_EMAIL") ||
+    "mr.x.198773@gmail.com";
+  if (!apiKey || !senderEmail || !recipient) {
     return jsonResponse(500, { error: "Email service is not configured." }, headers);
   }
 
